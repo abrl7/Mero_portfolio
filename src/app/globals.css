@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+/* ---------- Theme tokens (marigold + ink, carried over from v1) ---------- */
+:root,
+[data-theme="dark"] {
+  --bg: #0e0f0c;
+  --surface: #161713;
+  --surface-2: #1d1e19;
+  --line: #2a2b25;
+  --text: #ece8df;
+  --muted: #8d8a80;
+  --accent: #f2a541;
+  --accent-ink: #0e0f0c;
+  --glacier: #9cc3d3;
+  --ok: #5bd38a;
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  --bg: #f4f1ea;
+  --surface: #ebe7dd;
+  --surface-2: #e2ddd1;
+  --line: #d6d1c4;
+  --text: #1a1a16;
+  --muted: #6c695f;
+  --accent: #c87412;
+  --accent-ink: #ffffff;
+  --glacier: #3e7891;
+  --ok: #1f9d55;
+  color-scheme: light;
+}
+
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-glacier: var(--glacier);
+  --color-ok: var(--ok);
+
+  --font-serif: var(--font-instrument), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --radius-card: 18px;
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* ---------- Base ---------- */
+html {
+  scroll-padding-top: 88px;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s, color 0.3s;
+}
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1160px] px-5 sm:px-8 lg:px-12;
+  }
+  .eyebrow {
+    @apply font-mono text-[0.72rem] uppercase tracking-[0.12em] text-muted;
+  }
+  .card {
+    @apply rounded-card border border-line bg-surface;
+  }
+  .chip {
+    @apply rounded-full border border-line px-3 py-1.5 font-mono text-[0.76rem];
+  }
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-[0.94rem] font-medium transition duration-200 ease-out-soft hover:-translate-y-0.5 hover:border-accent;
+  }
+  .btn-primary {
+    @apply border-accent bg-accent text-accent-ink;
+  }
+  .serif-italic {
+    @apply font-serif italic text-accent;
+  }
+  .link-underline {
+    @apply border-b border-accent pb-0.5 transition-colors hover:text-accent;
+  }
+}
+
+/* ---------- Photo placeholder ---------- */
+.ph {
+  background:
+    repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, var(--line) 55%, transparent) 14px 15px),
+    radial-gradient(120% 90% at 20% 10%, color-mix(in srgb, var(--accent) 14%, var(--surface)), var(--surface) 60%);
+}
+
+/* ---------- View transitions (React <ViewTransition>) ---------- */
+::view-transition-old(.page-out) {
+  animation: 160ms ease-in both vt-fade reverse;
+}
+::view-transition-new(.page-in) {
+  animation:
+    240ms ease-out 120ms both vt-fade,
+    360ms var(--ease-out-soft, ease-out) both vt-rise;
+}
+::view-transition-old(.slide-down) {
+  animation:
+    150ms ease-out both vt-fade reverse,
+    150ms ease-out both vt-rise reverse;
+}
+::view-transition-new(.slide-up) {
+  animation:
+    210ms ease-in 150ms both vt-fade,
+    400ms var(--ease-out-soft, ease-out) both vt-rise;
+}
+::view-transition-group(.morph) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+::view-transition-image-pair(.morph) {
+  animation-name: vt-blur;
+}
+@keyframes vt-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes vt-rise {
+  from { transform: translateY(12px); }
+  to { transform: translateY(0); }
+}
+@keyframes vt-blur {
+  30% { filter: blur(3px); }
+}
+
+/* ---------- Small keyframes ---------- */
+/* Above-the-fold entrance: pure CSS so it plays on first paint, before JavaScript loads. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+.rise {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes pulse-dot {
+  70% { box-shadow: 0 0 0 9px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+.pulse-dot {
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 55%, transparent);
+  animation: pulse-dot 2.2s infinite;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  animation: marquee 40s linear infinite;
+}
+.marquee:hover {
+  animation-play-state: paused;
+}
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+.draw {
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  animation: draw 2s 0.5s ease forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .draw { stroke-dashoffset: 0; }
+  .marquee { animation: none !important; flex-wrap: wrap; width: auto; justify-content: center; }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

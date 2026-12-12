@@ -1,0 +1,123 @@
+import Link from "next/link";
+import { ArrowRight, Download } from "lucide-react";
+import Page, { SectionHead } from "@/components/Page";
+import Photo from "@/components/Photo";
+import SkillTabs from "@/components/SkillTabs";
+import { Reveal } from "@/components/motion";
+import { education, focusAreas, profile, softSkills } from "@/content/site";
+
+export const metadata = {
+  title: "About",
+  description: "About Abiral Shrestha: education, skills and what he builds.",
+};
+
+export default function About() {
+  return (
+    <Page>
+      {/* Intro */}
+      <section className="container-x grid gap-12 pt-16 md:pt-24 lg:grid-cols-[1fr_1.25fr] lg:items-center">
+        <div className="rise relative mx-auto w-full max-w-[400px] lg:mx-0">
+          <Photo
+            src={profile.portrait}
+            alt={`Portrait of ${profile.name}`}
+            label="Portrait"
+            priority
+            sizes="400px"
+            className="aspect-[4/5] rounded-[28px] border border-line"
+          />
+          <Photo
+            src={profile.casual}
+            alt={`${profile.name}, casual photo`}
+            label="Casual"
+            sizes="160px"
+            className="absolute -bottom-8 -right-4 aspect-square w-[42%] rotate-3 rounded-[20px] border-4 border-bg shadow-xl sm:-right-8"
+          />
+        </div>
+
+        <div>
+          <p className="rise eyebrow">About</p>
+          <h1 style={{ animationDelay: "80ms" }} className="rise mt-5 font-serif text-[clamp(3rem,7vw,5.4rem)] leading-[0.95] tracking-[-0.02em]">
+            Hi, I’m Abiral. I like turning <em className="serif-italic">messy problems</em> into clear software.
+          </h1>
+          <div style={{ animationDelay: "180ms" }} className="rise mt-7 space-y-4 text-[1.06rem] text-muted">
+            <p>
+              I’m a Computer Engineering graduate from Pokhara University (GPA 3.7). Most of my work is in the MERN stack and
+              Next.js: responsive frontends, Node/Express APIs and MongoDB data models, deployed on Vercel.
+            </p>
+            <p>
+              I’ve built software for real users, like an order tracker for a local furniture business and an exam
+              seat-planning system that cut planning time by about 90%. I’ve also worked on computer vision with YOLOv8 and
+              DeepSORT.
+            </p>
+            <p>I’m looking for a role in software or full-stack development where I can learn fast and ship things people use.</p>
+          </div>
+          <div style={{ animationDelay: "260ms" }} className="rise mt-8 flex flex-wrap gap-3">
+            <a href={profile.resume} download className="btn btn-primary">
+              <Download size={16} /> Download résumé
+            </a>
+            <Link href="/contact" className="btn group">
+              Contact me <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* What I do */}
+      <section className="container-x mt-32">
+        <SectionHead index="01" title="What I work on" />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {focusAreas.map((f, i) => (
+            <Reveal key={f.title} delay={i * 0.06} className="card p-6 transition-colors hover:border-accent/60">
+              <span className="font-mono text-[0.72rem] text-accent">0{i + 1}</span>
+              <h3 className="mt-5 font-serif text-[1.65rem] leading-tight">{f.title}</h3>
+              <p className="mt-2 text-[0.92rem] text-muted">{f.body}</p>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* Education */}
+      <section className="container-x mt-28">
+        <SectionHead index="02" title="Education" />
+        <ol className="relative ml-2 border-l border-line">
+          {education.map((e, i) => (
+            <Reveal as="li" key={e.title} delay={i * 0.08} className="relative pb-10 pl-8 last:pb-0 md:pl-12">
+              <span className="absolute -left-[7px] top-2 size-3.5 rounded-full border-2 border-bg bg-accent" />
+              <div className="card grid gap-3 p-6 md:grid-cols-[160px_1fr_auto] md:items-start md:gap-6">
+                <span className="font-mono text-sm text-glacier">{e.years}</span>
+                <div>
+                  <h3 className="font-serif text-[1.8rem] leading-tight">{e.title}</h3>
+                  <p className="mt-1 text-sm text-muted">
+                    {e.school}
+                    {e.place && ` · ${e.place}`}
+                  </p>
+                  {e.note && <p className="mt-3 text-[0.94rem] text-muted">{e.note}</p>}
+                </div>
+                <div className="flex flex-wrap gap-2 md:flex-col md:items-end">
+                  <span className="chip">{e.grade}</span>
+                  <span className="chip border-ok/40 text-ok">{e.status}</span>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </ol>
+      </section>
+
+      {/* Skills */}
+      <section className="container-x mt-28">
+        <SectionHead index="03" title="Skills" />
+        <Reveal>
+          <SkillTabs />
+        </Reveal>
+        <Reveal delay={0.1} className="mt-6 flex flex-wrap items-center gap-2">
+          <span className="eyebrow mr-2">Also</span>
+          {softSkills.map((s) => (
+            <span key={s} className="chip text-muted">
+              {s}
+            </span>
+          ))}
+        </Reveal>
+      </section>
+    </Page>
+  );
+}
