@@ -7,7 +7,7 @@ import { certificates } from "@/content/gallery";
 
 export const metadata = {
   title: "Gallery",
-  description: "Photos, milestones and certificates from Abiral Shrestha's journey.",
+  description: "Photos and milestones from Abiral Shrestha's journey.",
 };
 
 export default function GalleryPage() {
@@ -21,14 +21,15 @@ export default function GalleryPage() {
           </>
         }
       >
-        College, projects, events and a lot of Pokhara. Tap any photo to open it; use the arrow keys or swipe to move
-        between them.
+        College milestones and time on the pitch. Tap any photo to open it; use the arrow keys or swipe to move between
+        them.
       </PageHeader>
 
       <section className="container-x">
         <GalleryGrid />
       </section>
 
+      {certificates.length > 0 && (
       <section className="container-x mt-28">
         <SectionHead index="★" title="Certificates" />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -52,6 +53,7 @@ export default function GalleryPage() {
           ))}
         </div>
       </section>
+      )}
     </Page>
   );
 }

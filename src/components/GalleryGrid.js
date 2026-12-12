@@ -80,7 +80,7 @@ export default function GalleryGrid() {
             >
               <button type="button" onClick={() => setOpenId(p.id)} className="group relative block size-full text-left" aria-label={`Open photo: ${p.caption}`}>
                 <motion.div layoutId={`photo-${p.id}`} className="size-full overflow-hidden rounded-[14px]">
-                  <Photo src={p.src} alt={p.caption} label={p.category} zoom className="size-full" sizes="(min-width: 768px) 25vw, 50vw" />
+                  <Photo src={p.src} alt={p.caption} label={p.category} position={p.position} zoom className="size-full" sizes="(min-width: 768px) 50vw, 100vw" />
                 </motion.div>
                 <span className="pointer-events-none absolute inset-0 flex items-end justify-between rounded-[14px] bg-gradient-to-t from-black/60 via-transparent to-transparent p-4 text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
                   <span className="text-sm">{p.caption}</span>
@@ -109,7 +109,12 @@ export default function GalleryGrid() {
           >
             <motion.div
               layoutId={`photo-${current.id}`}
-              className="relative aspect-[4/3] w-full max-w-[min(1000px,calc(80vh*4/3))] overflow-hidden rounded-[18px]"
+              className="relative overflow-hidden rounded-[18px]"
+              style={{
+                // Size the viewer to the photo's own shape so nothing is cropped.
+                aspectRatio: `${current.w ?? 4} / ${current.h ?? 3}`,
+                width: `min(1000px, 92vw, calc(80vh * ${(current.w ?? 4) / (current.h ?? 3)}))`,
+              }}
               onClick={(e) => e.stopPropagation()}
               drag={reduce ? false : "x"}
               dragConstraints={{ left: 0, right: 0 }}

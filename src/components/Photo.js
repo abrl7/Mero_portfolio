@@ -5,7 +5,16 @@ import { ImageIcon } from "lucide-react";
  * Shows a real photo when `src` is set, otherwise a styled placeholder.
  * The parent sets the size; Photo fills it.
  */
-export default function Photo({ src, alt = "", label, className = "", sizes = "(min-width: 1024px) 50vw, 100vw", priority = false, zoom = false }) {
+export default function Photo({
+  src,
+  alt = "",
+  label,
+  className = "",
+  sizes = "(min-width: 1024px) 50vw, 100vw",
+  priority = false,
+  zoom = false,
+  position, // CSS object-position, e.g. "50% 80%" keeps the lower part of a photo in view when cropped
+}) {
   return (
     <div className={`relative overflow-hidden ${className}`}>
       {src ? (
@@ -15,6 +24,7 @@ export default function Photo({ src, alt = "", label, className = "", sizes = "(
           fill
           sizes={sizes}
           priority={priority}
+          style={position ? { objectPosition: position } : undefined}
           className={`object-cover ${zoom ? "transition-transform duration-500 ease-out-soft group-hover:scale-[1.04]" : ""}`}
         />
       ) : (

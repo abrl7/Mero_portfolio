@@ -1,23 +1,61 @@
-// Gallery photos and certificates. `src: null` renders a placeholder tile.
-// When adding real photos: put them in /public/images/gallery/ and set src + width + height.
+// Gallery photos. To add one: put it in /public/images/gallery/ and add an entry below.
+//   size:     "tall" | "wide" | "big" | "small" (tile shape in the mosaic)
+//   w, h:     the image's pixel size (used to show the whole photo in the viewer)
+//   position: optional, which part stays visible when the tile crops the photo ("50% 80%" = lower area)
 
-export const galleryFilters = ["All", "College", "Events", "Pokhara", "Work"];
+export const galleryFilters = ["All", "College", "Sports"];
 
-// size: "tall" | "wide" | "big" | "small" controls the tile shape in the mosaic.
 export const photos = [
-  { id: "g1", src: null, caption: "Final-year project demo day", category: "College", size: "big" },
-  { id: "g2", src: null, caption: "Phewa Lake at sunrise", category: "Pokhara", size: "tall" },
-  { id: "g3", src: null, caption: "Workshop at Lovely Kastha Udhog", category: "Work", size: "small" },
-  { id: "g4", src: null, caption: "Team hackathon night", category: "Events", size: "wide" },
-  { id: "g5", src: null, caption: "Classroom monitoring test run", category: "College", size: "small" },
-  { id: "g6", src: null, caption: "Machhapuchhre from Sarangkot", category: "Pokhara", size: "wide" },
-  { id: "g7", src: null, caption: "Desk setup", category: "Work", size: "tall" },
-  { id: "g8", src: null, caption: "Tech meetup", category: "Events", size: "small" },
-  { id: "g9", src: null, caption: "Graduation", category: "College", size: "small" },
+  {
+    id: "final-project-team-2",
+    src: "/images/gallery/final-project-team-2.jpg",
+    w: 1600,
+    h: 1200,
+    caption: "Final-year project defense day",
+    category: "College",
+    size: "big",
+  },
+  {
+    id: "final-project-team-1",
+    src: "/images/gallery/final-project-team-1.jpg",
+    w: 1200,
+    h: 1600,
+    caption: "Final-year project team, Pokhara University (2026)",
+    category: "College",
+    size: "tall",
+    position: "50% 60%",
+  },
+  {
+    id: "pu-super-cup-2081",
+    src: "/images/gallery/pu-super-cup-2081.jpg",
+    w: 1200,
+    h: 1600,
+    caption: "Winners, Pokhara University Super Cup 2081",
+    category: "Sports",
+    size: "tall",
+    position: "50% 75%",
+  },
+  {
+    id: "futsal-champions",
+    src: "/images/gallery/futsal-champions.jpg",
+    w: 1200,
+    h: 1600,
+    caption: "Mavericks Presents Inter PU Futsal tournament champions- Vabi-G",
+    category: "Sports",
+    size: "big",
+    position: "50% 80%",
+  },
+  {
+    id: "intercollege-futsal-s2",
+    src: "/images/gallery/intercollege-futsal-s2.jpg",
+    w: 1200,
+    h: 1600,
+    caption: "LEO Intercollege Futsal Tournament, Season 2",
+    category: "Sports",
+    size: "big",
+    position: "50% 50%",
+  },
 ];
 
-export const certificates = [
-  { id: "c1", src: null, title: "Certificate title", issuer: "Issuer", year: "2025" },
-  { id: "c2", src: null, title: "Certificate title", issuer: "Issuer", year: "2025" },
-  { id: "c3", src: null, title: "Certificate title", issuer: "Issuer", year: "2024" },
-];
+// Add certificates here ({ id, src, title, issuer, year }). The section is hidden while this is empty.
+export const certificates = [];

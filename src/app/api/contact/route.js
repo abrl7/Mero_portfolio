@@ -46,6 +46,7 @@ export async function POST(request) {
   });
 
   if (!res.ok) {
+    console.error("[contact] Resend error", res.status, await res.text().catch(() => ""));
     return Response.json({ error: "Couldn't send right now." }, { status: 502 });
   }
   return Response.json({ ok: true });

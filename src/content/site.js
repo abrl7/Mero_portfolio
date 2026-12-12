@@ -10,16 +10,15 @@ export const profile = {
   email: "iamabiral007@gmail.com",
   resume: "/resume/Abiral_Shrestha_Resume.pdf",
   openToWork: true,
-  // Set to a path in /public (e.g. "/images/profile/portrait.jpg") once you have photos.
-  portrait: null,
-  casual: null,
+  // Paths in /public. Set to null to show a placeholder.
+  portrait: "/images/profile/portrait.jpg",
+  casual: "/images/profile/casual.jpg",
 };
 
-// Add LinkedIn / Instagram etc. by filling in `href`. Entries with href: null are hidden.
+// Add more profiles here. Entries with href: null are hidden.
 export const socials = [
   { label: "GitHub", handle: "abrl7", href: "https://github.com/abrl7" },
-  { label: "LinkedIn", handle: "", href: null },
-  { label: "Instagram", handle: "", href: null },
+  { label: "LinkedIn", handle: "abiral-shrestha", href: "https://www.linkedin.com/in/abiral-shrestha-333b58414" },
   { label: "Email", handle: "iamabiral007@gmail.com", href: "mailto:iamabiral007@gmail.com" },
 ];
 
@@ -71,7 +70,7 @@ export const education = [
 export const skills = {
   Frontend: ["React", "Next.js", "JavaScript", "HTML5", "CSS", "Tailwind CSS", "Responsive design"],
   Backend: ["Node.js", "Express.js", "REST APIs", "NextAuth", "MERN stack"],
-  Data: ["MongoDB", "Mongoose", "PostgreSQL", "SQLite"],
+  Data: ["MongoDB", "Mongoose", "PostgreSQL"],
   "ML & Data": ["Python", "NumPy", "Pandas", "YOLOv8", "DeepSORT", "CNNs"],
   Tools: ["Git", "GitHub", "VS Code", "Vercel", "Cloudinary"],
 };
