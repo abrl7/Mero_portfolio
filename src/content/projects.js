@@ -1,5 +1,6 @@
 // Each project gets a card, a timeline row and its own case-study page at /projects/[slug].
-// `image` is a path in /public (e.g. "/images/projects/lovely-kastha.jpg"); null shows a placeholder.
+// `image` is the main screenshot, a path in /public (e.g. "/images/projects/trailhead/1.jpg"); null shows a placeholder.
+// `gallery` lists extra screenshots for the "Screens" section; an empty list hides that section.
 // `live` and `repo` are URLs; null hides the button.
 // `featured: true` puts the project on the Home page (in the order it appears in this list).
 
@@ -31,8 +32,8 @@ export const projects = [
     outcome: "A single place to create, track and update every order, usable from a phone in the workshop.",
     stack: ["Next.js 14", "React", "Tailwind CSS", "Node.js", "MongoDB", "Mongoose", "Cloudinary", "Vercel"],
     role: "Solo developer: design, backend, frontend, deployment",
-    image: null,
-    gallery: [null, null],
+    image: "/images/projects/lovely-kastha-udhog/1.jpg",
+    gallery: ["/images/projects/lovely-kastha-udhog/2.jpg"],
     live: "https://lovely-kastha-udhyog.vercel.app",
     repo: "https://github.com/abrl7/Lovely-kastha-udhyog",
   },
@@ -58,7 +59,7 @@ export const projects = [
     stack: ["Python", "Flask", "PostgreSQL", "SQLite", "HTML/CSS"],
     role: "Group project",
     image: null,
-    gallery: [null, null],
+    gallery: [],
     live: null,
     repo: "https://github.com/abrl7/Seat_Plan_Generating-system",
   },
@@ -82,8 +83,8 @@ export const projects = [
     outcome: "A working real-time prototype that labels per-student activities on live or recorded classroom video.",
     stack: ["Python", "Deep learning", "Computer vision", "YOLOv8", "DeepSORT", "R2Plus1D"],
     role: "Group project",
-    image: null,
-    gallery: [null, null],
+    image: "/images/projects/classroom-activity-monitoring/1.jpg",
+    gallery: [],
     live: null,
     repo: "https://github.com/abrl7/CLASSROOM-ACTIVITY-MONITORING-SYSTEM",
   },
@@ -109,8 +110,8 @@ export const projects = [
       "A deployed site on Vercel that turns visits into structured quote requests the owner can manage in one place.",
     stack: ["React", "Vite", "React Router", "Tailwind CSS", "Express", "PostgreSQL", "Resend", "Vercel"],
     role: "Solo developer: design, frontend, backend, deployment",
-    image: null,
-    gallery: [null, null],
+    image: "/images/projects/8848-window-cleaning/1.jpg",
+    gallery: ["/images/projects/8848-window-cleaning/2.jpg", "/images/projects/8848-window-cleaning/3.jpg"],
     live: "https://8848-windowcleaning.vercel.app",
     repo: "https://github.com/abrl7/8848-window_cleaning",
   },
@@ -136,8 +137,8 @@ export const projects = [
       "A working full-stack app, and a written record of why each architecture choice was made.",
     stack: ["React", "Vite", "React Router", "react-hook-form", "Tailwind CSS", "Express", "MongoDB", "Mongoose"],
     role: "Solo developer (internship)",
-    image: null,
-    gallery: [null, null],
+    image: "/images/projects/trailhead/1.jpg",
+    gallery: ["/images/projects/trailhead/2.jpg"],
     live: null,
     repo: "https://github.com/abrl7/Trail-Head",
   },

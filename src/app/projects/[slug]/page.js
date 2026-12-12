@@ -110,6 +110,7 @@ async function CaseStudy({ params }) {
               label="Main project screenshot"
               priority
               sizes="(min-width: 1160px) 1100px, 100vw"
+              position="50% 0%"
               className="aspect-[16/9] rounded-[24px] border border-line"
             />
           </ViewTransition>
@@ -161,15 +162,16 @@ async function CaseStudy({ params }) {
             {project.gallery?.length > 0 && (
               <Reveal as="section">
                 <h2 className="eyebrow mb-4 text-accent">04 · Screens</h2>
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className={`grid gap-4 ${project.gallery.length > 1 ? "sm:grid-cols-2" : ""}`}>
                   {project.gallery.map((src, i) => (
                     <Photo
                       key={i}
                       src={src}
                       alt={`${project.title} screen ${i + 1}`}
                       label={`Screenshot ${i + 2}`}
-                      sizes="(min-width: 768px) 360px, 100vw"
-                      className="aspect-[4/3] rounded-card border border-line"
+                      sizes={project.gallery.length > 1 ? "(min-width: 768px) 420px, 100vw" : "(min-width: 1024px) 860px, 100vw"}
+                      position="50% 0%"
+                      className="aspect-[16/10] rounded-card border border-line"
                     />
                   ))}
                 </div>

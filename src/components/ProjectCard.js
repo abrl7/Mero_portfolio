@@ -13,6 +13,7 @@ export default function ProjectCard({ project, index }) {
       <ViewTransition name={`project-${project.slug}`} share="morph" default="none">
         <Photo
           src={project.image}
+          position="50% 0%"
           alt={`${project.title} screenshot`}
           label="Project screenshot"
           className="aspect-[16/10] border-b border-line"

@@ -71,6 +71,7 @@ export default function ProjectsExplorer() {
                   <ViewTransition name={`project-${p.slug}`} share="morph" default="none">
                     <Photo
                       src={p.image}
+                      position="50% 0%"
                       alt={`${p.title} screenshot`}
                       label="Project screenshot"
                       zoom
