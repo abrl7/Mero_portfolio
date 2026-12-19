@@ -1,5 +1,8 @@
 // Everything personal lives here. Edit this file to update the whole site.
 
+// The site's main address. Used for link previews (LinkedIn, WhatsApp) and the sitemap.
+export const siteUrl = "https://www.abiralshrestha.info.np";
+
 export const profile = {
   name: "Abiral Shrestha",
   short: "abiral",

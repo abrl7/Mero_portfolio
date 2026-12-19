@@ -3,7 +3,7 @@ import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import CommandPalette from "@/components/CommandPalette";
-import { profile } from "@/content/site";
+import { siteUrl, profile } from "@/content/site";
 
 const instrument = Instrument_Serif({
   weight: "400",
@@ -15,6 +15,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
 
 export const metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: `${profile.name} · ${profile.role}`,
     template: `%s · ${profile.name}`,
@@ -25,6 +26,9 @@ export const metadata = {
     title: `${profile.name} · ${profile.role}`,
     description: profile.tagline,
     type: "website",
+    url: "/",
+    siteName: profile.name,
+    images: profile.portrait ? [{ url: profile.portrait, alt: `Portrait of ${profile.name}` }] : undefined,
   },
 };
 
