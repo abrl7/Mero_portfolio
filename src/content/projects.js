@@ -142,6 +142,32 @@ export const projects = [
     live: null,
     repo: "https://github.com/abrl7/Trail-Head",
   },
+  {
+    slug: "next-word-predictor",
+    title: "Next Word Predictor",
+    kicker: "NLP · LSTM",
+    categories: ["ml"],
+    featured: false,
+    type: "Personal · Solo · Learning project",
+    summary:
+      "A word-level LSTM language model that suggests the next word of a sentence, trained on 3,000 famous quotes and served through a Streamlit app.",
+    problem:
+      "I wanted to understand how recurrent neural networks model language by building a next-word predictor end to end: cleaning text, creating training data, training the model and putting it behind a simple UI.",
+    approach: [
+      "Cleaned 3,038 quotes (lowercase, punctuation removed) and tokenized them with the Keras Tokenizer into a 9,000-word vocabulary.",
+      "Turned every prefix of each quote into a training example, giving 85,271 (input, next word) pairs padded to 50 tokens.",
+      "Trained an Embedding (50-d) → LSTM (128 units) → softmax model with Adam for 100 epochs, and compared it with a SimpleRNN version in the notebook.",
+      "Built a Streamlit app that loads the saved model and tokenizer, predicts the next word for any text you type, and shows the top 3 candidates with their probabilities.",
+    ],
+    outcome:
+      "67% training accuracy but only 8% on validation: the model overfits and mostly memorises the quotes. It completes known quotes well (\"it is our choices\" → \"harry\"). Next steps are dropout, early stopping and a larger text corpus.",
+    stack: ["Python", "TensorFlow", "Keras", "LSTM", "NumPy", "Streamlit", "Jupyter"],
+    role: "Solo",
+    image: "/images/projects/next-word-predictor/1.jpg",
+    gallery: [],
+    live: null,
+    repo: "https://github.com/abrl7/Next-Word-Predictor",
+  },
 ];
 
 export const getProject = (slug) => projects.find((p) => p.slug === slug);

@@ -36,7 +36,7 @@ export const nav = [
 export const stats = [
   { value: 3.7, decimals: 1, suffix: "", label: "GPA / 4.0", note: "B.E. Computer Engineering, Pokhara University" },
   { value: 90, prefix: "~", suffix: "%", label: "Faster seat planning", note: "Constraint-based exam seat allocation vs manual" },
-  { value: 5, suffix: "", label: "Projects built", note: "Full-stack apps, a business site and an ML system" },
+  { value: 6, suffix: "", label: "Projects built", note: "Full-stack apps, a business site and ML models" },
   { value: 4, suffix: " yrs", label: "Of engineering", note: "2022 – 2026, from first program to shipped apps" },
 ];
 
