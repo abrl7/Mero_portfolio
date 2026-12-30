@@ -154,11 +154,11 @@ export const projects = [
     kicker: "Trek log · MERN",
     categories: ["fullstack"],
     featured: false,
-    type: "Internship project · Solo",
+    type: "Internship assignment, XAV Technology · Solo",
     summary:
       "A trek log for Nepal's trails (Annapurna, Langtang, Khumbu, Manaslu): browse, filter and track the treks you've walked, with admin-only editing.",
     problem:
-      "Trek details like region, difficulty, season, distance, elevation and days are scattered. I wanted one place to browse trails, filter them and mark the ones I've walked, while practising real React architecture.",
+      "My mentor at XAV Technology gave me this as my first assignment, to finish within a few days: one place to browse Nepal's trails, filter them by details like region, difficulty and season, and mark the ones you've walked.",
     approach: [
       "Built the React app with Vite, React Router and react-hook-form: trail list with search and a filter sidebar, detail pages, a log-a-trail form and a stats page.",
       "Kept filters in the URL so filtered views can be shared and survive a refresh.",
@@ -167,9 +167,9 @@ export const projects = [
       "Added session login (express-session with a MongoDB store, bcrypt hashing) and role-based access, so only admins can create or edit trails.",
     ],
     outcome:
-      "A working full-stack app, and a written record of why each architecture choice was made.",
+      "A working full-stack app that met every requirement of the assignment, with a written record of why each architecture choice was made.",
     stack: ["React", "Vite", "React Router", "react-hook-form", "Tailwind CSS", "Express", "MongoDB", "Mongoose"],
-    role: "Solo developer (internship)",
+    role: "Solo developer (intern at XAV Technology)",
     image: "/images/projects/trailhead/1.jpg",
     gallery: ["/images/projects/trailhead/2.jpg"],
     live: null,

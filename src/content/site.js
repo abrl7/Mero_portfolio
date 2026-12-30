@@ -39,6 +39,21 @@ export const stats = [
   { value: 4, suffix: " yrs", label: "Studying engineering", note: "2022 – 2026, from my first program to deployed apps" },
 ];
 
+// When the internship ends, change `years` to the real dates and `status` to "Completed".
+export const experience = [
+  {
+    years: "Sep 2026 – Present",
+    title: "Intern",
+    school: "XAV Technology",
+    href: "https://xavtechnology.com.np/",
+    place: "",
+    grade: "",
+    status: "Current",
+    link: { href: "/projects/trailhead", label: "See TrailHead" },
+    note: "Built TrailHead, a full-stack trek log, as my first assignment and met all its requirements. Then moved to self-directed training in Python for data and AI: data analysis with NumPy, Pandas and Matplotlib, small practice models with scikit-learn, the theory behind CNNs, RNNs, LSTMs and transformers, NLP fundamentals, and FastAPI.",
+  },
+];
+
 export const education = [
   {
     years: "2026",

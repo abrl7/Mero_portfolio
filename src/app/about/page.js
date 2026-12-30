@@ -4,7 +4,7 @@ import Page, { SectionHead } from "@/components/Page";
 import Photo from "@/components/Photo";
 import SkillTabs from "@/components/SkillTabs";
 import { Reveal } from "@/components/motion";
-import { education, focusAreas, now, profile, softSkills } from "@/content/site";
+import { education, experience, focusAreas, now, profile, softSkills } from "@/content/site";
 
 export const metadata = {
   title: "About",
@@ -90,36 +90,21 @@ export default function About() {
         </div>
       </section>
 
+      {/* Experience */}
+      <section className="container-x mt-28">
+        <SectionHead index="03" title="Experience" />
+        <Timeline items={experience} />
+      </section>
+
       {/* Education */}
       <section className="container-x mt-28">
-        <SectionHead index="03" title="Education & registration" />
-        <ol className="relative ml-2 border-l border-line">
-          {education.map((e, i) => (
-            <Reveal as="li" key={e.title} delay={i * 0.08} className="relative pb-10 pl-8 last:pb-0 md:pl-12">
-              <span className="absolute -left-[7px] top-2 size-3.5 rounded-full border-2 border-bg bg-accent" />
-              <div className="card grid gap-3 p-6 md:grid-cols-[160px_1fr_auto] md:items-start md:gap-6">
-                <span className="font-mono text-sm text-glacier">{e.years}</span>
-                <div>
-                  <h3 className="font-serif text-[1.8rem] leading-tight">{e.title}</h3>
-                  <p className="mt-1 text-sm text-muted">
-                    {e.school}
-                    {e.place && ` · ${e.place}`}
-                  </p>
-                  {e.note && <p className="mt-3 text-[0.94rem] text-muted">{e.note}</p>}
-                </div>
-                <div className="flex flex-wrap gap-2 md:flex-col md:items-end">
-                  {e.grade && <span className="chip">{e.grade}</span>}
-                  <span className="chip border-ok/40 text-ok">{e.status}</span>
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </ol>
+        <SectionHead index="04" title="Education & registration" />
+        <Timeline items={education} />
       </section>
 
       {/* Skills */}
       <section className="container-x mt-28">
-        <SectionHead index="04" title="Skills" />
+        <SectionHead index="05" title="Skills" />
         <Reveal>
           <SkillTabs />
         </Reveal>
@@ -133,5 +118,45 @@ export default function About() {
         </Reveal>
       </section>
     </Page>
+  );
+}
+
+/** Shared by Experience and Education. */
+function Timeline({ items }) {
+  return (
+    <ol className="relative ml-2 border-l border-line">
+      {items.map((e, i) => (
+        <Reveal as="li" key={e.title} delay={i * 0.08} className="relative pb-10 pl-8 last:pb-0 md:pl-12">
+          <span className="absolute -left-[7px] top-2 size-3.5 rounded-full border-2 border-bg bg-accent" />
+          <div className="card grid gap-3 p-6 md:grid-cols-[160px_1fr_auto] md:items-start md:gap-6">
+            <span className="font-mono text-sm text-glacier">{e.years}</span>
+            <div>
+              <h3 className="font-serif text-[1.8rem] leading-tight">{e.title}</h3>
+              <p className="mt-1 text-sm text-muted">
+                {e.href ? (
+                  <a href={e.href} target="_blank" rel="noreferrer" className="link-underline">
+                    {e.school}
+                  </a>
+                ) : (
+                  e.school
+                )}
+                {e.place && ` · ${e.place}`}
+              </p>
+              {e.note && <p className="mt-3 text-[0.94rem] text-muted">{e.note}</p>}
+              {e.link && (
+                <Link href={e.link.href} className="group mt-4 inline-flex items-center gap-1.5 text-sm">
+                  <span className="link-underline">{e.link.label}</span>
+                  <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              )}
+            </div>
+            <div className="flex flex-wrap gap-2 md:flex-col md:items-end">
+              {e.grade && <span className="chip">{e.grade}</span>}
+              <span className="chip border-ok/40 text-ok">{e.status}</span>
+            </div>
+          </div>
+        </Reveal>
+      ))}
+    </ol>
   );
 }
