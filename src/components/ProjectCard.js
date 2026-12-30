@@ -26,6 +26,7 @@ export default function ProjectCard({ project, index }) {
           <span>{project.kicker}</span>
           {index != null && <span className="text-accent">P/{String(index + 1).padStart(2, "0")}</span>}
         </div>
+        {project.status && <span className="chip self-start border-accent/50 text-accent">{project.status}</span>}
         <h3 className="font-serif text-[1.9rem] leading-[1.05]">{project.title}</h3>
         <p className="flex-1 text-[0.94rem] text-muted">{project.summary}</p>
         <div className="flex items-end justify-between gap-4 pt-2">

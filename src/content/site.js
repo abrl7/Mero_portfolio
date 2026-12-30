@@ -41,6 +41,15 @@ export const stats = [
 
 export const education = [
   {
+    years: "2026",
+    title: "Registered Engineer, Computer",
+    school: "Nepal Engineering Council (NEC)",
+    place: "",
+    grade: "",
+    status: "Registered",
+    note: "General Registered Engineer in Computer Engineering since October 2026.",
+  },
+  {
     years: "2022 – 2026",
     title: "B.E. Computer Engineering",
     school: "Pokhara University, School of Engineering",
@@ -71,7 +80,7 @@ export const education = [
 
 export const skills = {
   "Python & Backend": ["Python", "FastAPI", "Pydantic", "SQLAlchemy", "PostgreSQL", "REST APIs"],
-  "ML & Data": ["TensorFlow", "Keras", "YOLOv8", "DeepSORT", "CNNs", "LSTMs", "NumPy", "Pandas"],
+  "ML & Data": ["TensorFlow", "Keras", "YOLOv8", "DeepSORT", "CNNs", "RNNs", "NumPy", "Pandas"],
   Frontend: ["React", "Next.js", "JavaScript", "Tailwind CSS", "HTML5", "CSS", "Responsive design"],
   MERN: ["MongoDB", "Mongoose", "Express.js", "Node.js", "NextAuth"],
   Tools: ["Docker", "Git", "GitHub", "GitHub Actions", "Streamlit", "Vercel", "Render", "VS Code", "Cloudinary"],
@@ -82,7 +91,7 @@ export const softSkills = ["Problem solving", "Communication", "Time management"
 export const focusAreas = [
   { title: "Full-stack web apps", body: "From database to deployment, with FastAPI and React, or Next.js and Node." },
   { title: "Clean, responsive UI", body: "Interfaces that are easy to use on a phone or a laptop, built with React and Tailwind." },
-  { title: "Applied ML", body: "Recognising classroom activities from video with YOLOv8 and DeepSORT, and predicting the next word with an LSTM." },
+  { title: "Applied ML", body: "Recognising classroom activities from video with YOLOv8 and DeepSORT, and predicting the next word of a sentence with recurrent networks." },
   { title: "Real-world problems", body: "Software for problems I see around me, like furniture orders tracked by hand and crowded exam notice boards." },
 ];
 
@@ -94,8 +103,9 @@ export const now = [
 ];
 
 export const faq = [
-  { q: "Are you open to full-time roles?", a: "Yes. I'm looking for software or full-stack developer roles, on-site in Nepal or remote." },
-  { q: "What stack are you most comfortable with?", a: "The MERN stack and Next.js: React with Tailwind on the front, Node/Express and MongoDB on the back. I also use Python for ML work." },
-  { q: "Do you take freelance projects?", a: "Yes, especially web apps for local businesses, like the order tracker I built for Lovely Kastha Udhog." },
+  { q: "Are you open to full-time roles?", a: "Yes. I'm looking for full-stack, Python or backend roles, on-site in Nepal or remote. I'm also open to AI internships." },
+  { q: "What stack are you most comfortable with?", a: "FastAPI and PostgreSQL on the back, React on the front. I've also built apps with Next.js, Express and MongoDB, and trained models with TensorFlow." },
+  { q: "Are you an AI engineer?", a: "I'm working towards it. I've trained deep learning models and I'm studying generative AI now, including LangChain and RAG." },
+  { q: "Do you take freelance projects?", a: "Yes, especially web apps for small businesses, like the ordering website I built for my family's furniture workshop." },
   { q: "How quickly do you reply?", a: "Usually within a day. Email is the fastest way to reach me." },
 ];

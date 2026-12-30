@@ -83,7 +83,10 @@ export default function ProjectsExplorer() {
 
                 {/* Text */}
                 <div className={`col-start-2 md:row-start-1 ${flip ? "md:col-start-3 md:pl-10" : "md:col-start-1 md:pr-10"}`}>
-                  <p className="font-mono text-[0.72rem] text-muted">{p.type}</p>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <p className="font-mono text-[0.72rem] text-muted">{p.type}</p>
+                    {p.status && <span className="chip border-accent/50 text-accent">{p.status}</span>}
+                  </div>
                   <h2 className="mt-2 font-serif text-[clamp(1.9rem,3.4vw,2.6rem)] leading-[1.05]">{p.title}</h2>
                   <p className="mt-3 max-w-[440px] text-muted">{p.summary}</p>
                   <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[0.72rem] text-glacier">

@@ -2,6 +2,7 @@
 // `image` is the main screenshot, a path in /public (e.g. "/images/projects/trailhead/1.jpg"); null shows a placeholder.
 // `gallery` lists extra screenshots for the "Screens" section; an empty list hides that section.
 // `live` and `repo` are URLs; null hides the button.
+// `status` is an optional label, e.g. "Under development"; remove it when the project is finished.
 // `featured: true` puts the project on the Home page (in the order it appears in this list).
 
 export const categories = [
@@ -14,7 +15,7 @@ export const categories = [
 export const projects = [
   {
     slug: "seat-plan-generator",
-    title: "Seat Plan Generating System",
+    title: "Exam Seat Plan Generator",
     kicker: "Exam seating · Full-stack",
     categories: ["academic", "fullstack"],
     featured: true,
@@ -31,7 +32,7 @@ export const projects = [
       "Gave each faculty's admins access to only their own students, rooms and exams, and stopped two admins from overwriting each other's changes.",
     ],
     outcome:
-      "A working app with a public demo that anyone can try without an account. About 300 backend tests run against a real PostgreSQL database.",
+      "A working app with a public demo that anyone can try without an account (the free server can take a minute or two to wake up). About 300 backend tests run against a real PostgreSQL database.",
     stack: ["Python", "FastAPI", "React", "PostgreSQL", "Pydantic", "SQLAlchemy", "Alembic", "Vite", "Docker", "Caddy", "GitHub Actions", "Render", "Neon"],
     role: "Solo developer: design, backend, frontend, deployment",
     image: "/images/projects/seat-plan-generator/1.jpg",
@@ -45,18 +46,19 @@ export const projects = [
     kicker: "Full-stack business app",
     categories: ["fullstack"],
     featured: true,
-    type: "Personal · Solo · Real client",
+    type: "Solo · Built for my family's business",
     summary:
-      "An order management app for a local custom-furniture business in Nepal, built and deployed end to end on my own.",
+      "A website for my family's furniture workshop, where customers order ready-made or custom pieces and track them with an order code.",
     problem:
       "Custom furniture orders were tracked by hand. Measurements, wood choices, deadlines and payments were spread across notebooks and phone calls, so orders slipped and status was hard to share with customers.",
     approach: [
-      "Designed the MongoDB schema for customers, orders, materials and order status with Mongoose.",
-      "Built a responsive Next.js 14 + Tailwind interface focused on fast data entry and a clear order overview.",
-      "Integrated Cloudinary so product and order photos are uploaded, optimized and stored outside the database.",
-      "Owned the full lifecycle (database design, API, UI, deployment) and hosted it on Vercel.",
+      "Put ready-made and custom orders in one system, so there is one list to check, with 8 statuses from \"New\" to \"Delivered\" or \"Cancelled\".",
+      "Let customers describe a custom piece and upload reference photos, which are stored in Cloudinary.",
+      "Gave every order a short code like LKU-2026-0042 that's easy to read over the phone and use to track progress.",
+      "Built an admin area to manage orders and products, with hashed passwords and sessions in an HttpOnly cookie.",
+      "Checked product prices and stock on the server instead of trusting what the browser sends.",
     ],
-    outcome: "A single place to create, track and update every order, usable from a phone in the workshop.",
+    outcome: "One place for the workshop to receive, track and update every order, live on Vercel.",
     stack: ["Next.js 14", "React", "Tailwind CSS", "Node.js", "MongoDB", "Mongoose", "Cloudinary", "Vercel"],
     role: "Solo developer: design, backend, frontend, deployment",
     image: "/images/projects/lovely-kastha-udhog/1.jpg",
@@ -70,24 +72,54 @@ export const projects = [
     kicker: "Deep learning · Computer vision",
     categories: ["academic", "ml"],
     featured: true,
-    type: "Academic · Group project",
+    type: "Version 2 · Solo rebuild",
+    status: "Under development",
     summary:
-      "Real-time classroom monitoring that detects and tracks each student and classifies what they're doing.",
+      "Watches a classroom camera, recognises what students are doing and takes attendance by face. I'm rebuilding our final-year group project from scratch, on my own.",
     problem:
-      "Teachers can't watch every student at once. We wanted a system that could recognise classroom activities from video in real time.",
+      "Teachers can't watch every student at once. Version 1 showed that a camera can help, but the web server and the AI model ran in one process. I'm rebuilding it to separate the parts and understand every layer.",
     approach: [
-      "Used YOLOv8 to detect students in each frame of the video.",
-      "Tracked each student across frames with DeepSORT so activities stay attached to the right person.",
-      "Classified actions with an R2Plus1D (2+1D CNN) video model.",
-      "Combined detection, tracking and recognition into one real-time pipeline.",
+      "Version 1 (group, finished): recognised 7 behaviours, such as writing or raising a hand, with YOLOv8, DeepSORT and an R(2+1)D video model, and took attendance by face in a Flask app.",
+      "Version 2 (solo, so far): designed the database, and built the first FastAPI endpoints for managing classrooms with PostgreSQL, SQLAlchemy and Alembic.",
+      "Next: logins and students, a React frontend, and a newly trained behaviour model.",
+      "The model will run in its own process, so heavy video work never slows the API.",
     ],
-    outcome: "A working real-time prototype that labels per-student activities on live or recorded classroom video.",
-    stack: ["Python", "Deep learning", "Computer vision", "YOLOv8", "DeepSORT", "R2Plus1D"],
-    role: "Group project",
+    outcome:
+      "Version 1 is a working prototype, presented at our final-year defence. Version 2 is in progress, and I'll compare both on the same test videos when it's ready.",
+    stack: ["Python", "FastAPI", "PostgreSQL", "YOLOv8", "DeepSORT", "R(2+1)D", "OpenCV", "SQLAlchemy", "Alembic", "Flask (v1)", "SQLite (v1)"],
+    role: "Version 2: solo developer. Version 1: group project",
     image: "/images/projects/classroom-activity-monitoring/1.jpg",
     gallery: [],
     live: null,
     repo: "https://github.com/abrl7/CLASSROOM-ACTIVITY-MONITORING-SYSTEM",
+  },
+  {
+    slug: "next-word-predictor",
+    title: "Next Word Predictor",
+    kicker: "NLP · RNN, LSTM, GRU",
+    categories: ["ml"],
+    featured: false,
+    type: "Personal · Solo · Learning project",
+    summary:
+      "Suggests the next word of a sentence. I trained and compared three recurrent models on about 3,000 quotes.",
+    problem:
+      "I wanted to understand how neural networks model language by building a next-word predictor end to end. My first version reached 67% accuracy in training but only 8% on validation: it had memorised the quotes. So I rebuilt it.",
+    approach: [
+      "Cleaned 3,023 quotes and split them by quote into training, validation and test sets, so no quote appears in two sets.",
+      "Kept the 3,151 words that appear at least twice in the training quotes, and turned the quotes into 65,761 training samples.",
+      "Fought overfitting with GloVe word embeddings, dropout, early stopping and a learning rate that drops when progress stalls.",
+      "Trained SimpleRNN, LSTM and GRU models the same way and compared them on 302 quotes they had never seen.",
+      "Built a Streamlit app that shows the top 3 suggestions with their probabilities.",
+    ],
+    outcome:
+      "The best model, a GRU, picks the right word 14.8% of the time on unseen quotes, against 4.2% for always guessing \"the\". The right word is in its top 5 about a third of the time. The main limit now is the small dataset.",
+    metric: { value: "14.8%", label: "accuracy on unseen quotes" },
+    stack: ["Python", "TensorFlow", "Keras", "Streamlit", "GloVe", "NumPy", "Jupyter"],
+    role: "Solo",
+    image: "/images/projects/next-word-predictor/1.jpg",
+    gallery: [],
+    live: null,
+    repo: "https://github.com/abrl7/Next-Word-Predictor",
   },
   {
     slug: "8848-window-cleaning",
@@ -95,11 +127,11 @@ export const projects = [
     kicker: "Business website · Quote system",
     categories: ["fullstack"],
     featured: false,
-    type: "Personal · Solo · Business site",
+    type: "Solo · For a friend's company",
     summary:
-      "A website for a Toronto window-cleaning company, with an online quote form, photo uploads and an admin dashboard for handling requests.",
+      "A website for a friend's window-cleaning company, planned to open in Toronto in summer 2027, with an online quote form, photo uploads and an admin dashboard for handling requests.",
     problem:
-      "The business needed a fast, findable website where customers could describe the job, attach photos and ask for a quote, and a simple way for the owner to track every request.",
+      "The new business needs a fast, findable website where customers could describe the job, attach photos and ask for a quote, and a simple way for the owner to track every request.",
     approach: [
       "Built the front end in React with Vite, React Router and Tailwind CSS, with service, city and FAQ pages, an SEO component and a generated sitemap.",
       "Wrote an Express API on PostgreSQL with SQL migrations. Quote validation lives in a shared package used by both the client and the server.",
@@ -108,7 +140,7 @@ export const projects = [
       "Added a private admin area to filter quotes and update their status, with scrypt-hashed passwords, 12-hour HttpOnly sessions, Helmet and rate limiting on login and quote routes.",
     ],
     outcome:
-      "A deployed site on Vercel that turns visits into structured quote requests the owner can manage in one place.",
+      "Deployed on Vercel ahead of the opening, so the owner can receive and manage quote requests in one place from day one.",
     stack: ["React", "Vite", "React Router", "Tailwind CSS", "Express", "PostgreSQL", "Resend", "Vercel"],
     role: "Solo developer: design, frontend, backend, deployment",
     image: "/images/projects/8848-window-cleaning/1.jpg",
@@ -142,32 +174,6 @@ export const projects = [
     gallery: ["/images/projects/trailhead/2.jpg"],
     live: null,
     repo: "https://github.com/abrl7/Trail-Head",
-  },
-  {
-    slug: "next-word-predictor",
-    title: "Next Word Predictor",
-    kicker: "NLP · LSTM",
-    categories: ["ml"],
-    featured: false,
-    type: "Personal · Solo · Learning project",
-    summary:
-      "A word-level LSTM language model that suggests the next word of a sentence, trained on 3,000 famous quotes and served through a Streamlit app.",
-    problem:
-      "I wanted to understand how recurrent neural networks model language by building a next-word predictor end to end: cleaning text, creating training data, training the model and putting it behind a simple UI.",
-    approach: [
-      "Cleaned 3,038 quotes (lowercase, punctuation removed) and tokenized them with the Keras Tokenizer into a 9,000-word vocabulary.",
-      "Turned every prefix of each quote into a training example, giving 85,271 (input, next word) pairs padded to 50 tokens.",
-      "Trained an Embedding (50-d) → LSTM (128 units) → softmax model with Adam for 100 epochs, and compared it with a SimpleRNN version in the notebook.",
-      "Built a Streamlit app that loads the saved model and tokenizer, predicts the next word for any text you type, and shows the top 3 candidates with their probabilities.",
-    ],
-    outcome:
-      "67% training accuracy but only 8% on validation: the model overfits and mostly memorises the quotes. It completes known quotes well (\"it is our choices\" → \"harry\"). Next steps are dropout, early stopping and a larger text corpus.",
-    stack: ["Python", "TensorFlow", "Keras", "LSTM", "NumPy", "Streamlit", "Jupyter"],
-    role: "Solo",
-    image: "/images/projects/next-word-predictor/1.jpg",
-    gallery: [],
-    live: null,
-    repo: "https://github.com/abrl7/Next-Word-Predictor",
   },
 ];
 

@@ -21,8 +21,7 @@ export default function GalleryPage() {
           </>
         }
       >
-        College milestones and time on the pitch. Tap any photo to open it; use the arrow keys or swipe to move between
-        them.
+        College milestones, futsal and my engineering registration. Tap a photo to see it in full.
       </PageHeader>
 
       <section className="container-x">
@@ -36,13 +35,13 @@ export default function GalleryPage() {
           {certificates.map((c, i) => (
             <Reveal key={c.id} delay={i * 0.06}>
               <figure className="group card overflow-hidden transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-accent/60">
-                <Photo src={c.src} alt={c.title} label="Certificate" zoom className="aspect-[4/3] border-b border-line" sizes="(min-width: 1024px) 33vw, 100vw" />
+                <Photo src={c.src} alt={c.title} label="Certificate" zoom className="aspect-[5/7] border-b border-line" sizes="(min-width: 1024px) 33vw, 100vw" />
                 <figcaption className="flex items-center gap-3 p-5">
                   <span className="grid size-9 shrink-0 place-items-center rounded-full bg-bg text-accent">
                     <Award size={16} />
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate font-medium">{c.title}</p>
+                    <p className="font-medium">{c.title}</p>
                     <p className="font-mono text-[0.72rem] text-muted">
                       {c.issuer} · {c.year}
                     </p>

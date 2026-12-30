@@ -46,7 +46,7 @@ export default function About() {
               my backends, so my APIs and my models can share one language.
             </p>
             <p>
-              I’ve built an order tracker for a local furniture business and an exam seat-planning system that emails
+              I’ve built an ordering website for my family’s furniture workshop and an exam seat planner that emails
               students where to sit. I’ve also worked on computer vision with YOLOv8 and DeepSORT.
             </p>
             <p>I’m looking for a full-stack or Python role where I can build things people use and grow into AI engineering.</p>
@@ -92,7 +92,7 @@ export default function About() {
 
       {/* Education */}
       <section className="container-x mt-28">
-        <SectionHead index="03" title="Education" />
+        <SectionHead index="03" title="Education & registration" />
         <ol className="relative ml-2 border-l border-line">
           {education.map((e, i) => (
             <Reveal as="li" key={e.title} delay={i * 0.08} className="relative pb-10 pl-8 last:pb-0 md:pl-12">
@@ -108,7 +108,7 @@ export default function About() {
                   {e.note && <p className="mt-3 text-[0.94rem] text-muted">{e.note}</p>}
                 </div>
                 <div className="flex flex-wrap gap-2 md:flex-col md:items-end">
-                  <span className="chip">{e.grade}</span>
+                  {e.grade && <span className="chip">{e.grade}</span>}
                   <span className="chip border-ok/40 text-ok">{e.status}</span>
                 </div>
               </div>

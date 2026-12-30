@@ -11,7 +11,7 @@ export const photos = [
     src: "/images/gallery/final-project-team-2.jpg",
     w: 1600,
     h: 1200,
-    caption: "Final-year project defense day",
+    caption: "Final-year project defence day, Pokhara University",
     category: "College",
     size: "big",
   },
@@ -40,7 +40,7 @@ export const photos = [
     src: "/images/gallery/futsal-champions.jpg",
     w: 1200,
     h: 1600,
-    caption: "Mavericks Presents Inter PU Futsal tournament champions- Vabi-G",
+    caption: "Champions with Vabi-G, Inter PU Futsal Tournament by Mavericks",
     category: "Sports",
     size: "big",
     position: "50% 80%",
@@ -58,4 +58,13 @@ export const photos = [
 ];
 
 // Add certificates here ({ id, src, title, issuer, year }). The section is hidden while this is empty.
-export const certificates = [];
+// Cover private details (numbers, birth date, address, signatures, QR codes) before adding an image.
+export const certificates = [
+  {
+    id: "nec-registration",
+    src: "/images/certificates/nec-registration.jpg",
+    title: "General Registered Engineer, Computer",
+    issuer: "Nepal Engineering Council",
+    year: "2026",
+  },
+];

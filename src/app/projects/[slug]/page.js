@@ -71,7 +71,10 @@ async function CaseStudy({ params }) {
         <header className="container-x">
           <div className="mt-10 grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:items-end">
             <div>
-              <p className="eyebrow">{project.type}</p>
+              <div className="flex flex-wrap items-center gap-3">
+                <p className="eyebrow">{project.type}</p>
+                {project.status && <span className="chip border-accent/50 text-accent">{project.status}</span>}
+              </div>
               <h1 className="mt-4 font-serif text-[clamp(2.8rem,7vw,5.6rem)] leading-[0.95] tracking-[-0.02em]">{project.title}</h1>
               <p className="mt-6 max-w-[620px] text-[1.1rem] text-muted">{project.summary}</p>
             </div>

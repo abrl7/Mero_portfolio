@@ -18,8 +18,8 @@ export default function ProjectsPage() {
           </>
         }
       >
-        From an order tracker for a local furniture business to real-time classroom monitoring with deep learning.
-        Open any project for the full story: the problem, how I approached it, and what came out of it.
+        An exam seat planner, a furniture workshop’s ordering site and deep learning experiments. Open any project to
+        see the problem, how I built it and what came out of it.
       </PageHeader>
       <section className="container-x">
         <ProjectsExplorer />

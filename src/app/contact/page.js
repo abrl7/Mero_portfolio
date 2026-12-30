@@ -23,7 +23,7 @@ export default function ContactPage() {
           </>
         }
       >
-        Hiring, collaborating, or just curious about a project? Send a message or email me directly.
+        Hiring, or curious about one of my projects? Send a message or email me directly.
       </PageHeader>
 
       <section className="container-x grid gap-12 lg:grid-cols-[1fr_1.2fr]">
@@ -43,7 +43,7 @@ export default function ContactPage() {
               </Info>
               <Info icon={<Sparkles size={18} />} label="Status">
                 <span className="inline-flex items-center gap-2">
-                  <i className="pulse-dot size-2 rounded-full bg-ok" /> Open to full-time roles & freelance
+                  <i className="pulse-dot size-2 rounded-full bg-ok" /> Open to full-time roles, internships & freelance
                 </span>
               </Info>
             </ul>
