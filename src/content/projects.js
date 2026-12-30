@@ -13,6 +13,33 @@ export const categories = [
 
 export const projects = [
   {
+    slug: "seat-plan-generator",
+    title: "Seat Plan Generating System",
+    kicker: "Exam seating · Full-stack",
+    categories: ["academic", "fullstack"],
+    featured: true,
+    type: "Solo rebuild of a first-year project",
+    summary:
+      "A web app that seats university students fairly during exams, and emails each of them where to sit.",
+    problem:
+      "Exam seat plans made by hand are slow and error-prone. It's easy to seat students with the same paper side by side, and on exam day everyone has to search a crowded notice board for their seat.",
+    approach: [
+      "Built a bench-by-bench classroom editor that works on a phone, with gaps, broken places and benches of different sizes.",
+      "Wrote a seating engine that makes a fast first plan, then swaps seats while that breaks fewer rules. If a rule can't be kept, the app shows where.",
+      "Added drafts and publishing, last-minute moves and swaps, printable notice board lists, door pages and attendance sheets, and Excel export.",
+      "Queued student emails in PostgreSQL so they survive a crash, with a timer that sends them before the exam and reminds admins if a plan isn't ready.",
+      "Gave each faculty's admins access to only their own students, rooms and exams, and stopped two admins from overwriting each other's changes.",
+    ],
+    outcome:
+      "A working app with a public demo that anyone can try without an account. About 300 backend tests run against a real PostgreSQL database.",
+    stack: ["Python", "FastAPI", "React", "PostgreSQL", "Pydantic", "SQLAlchemy", "Alembic", "Vite", "Docker", "Caddy", "GitHub Actions", "Render", "Neon"],
+    role: "Solo developer: design, backend, frontend, deployment",
+    image: "/images/projects/seat-plan-generator/1.jpg",
+    gallery: ["/images/projects/seat-plan-generator/2.jpg", "/images/projects/seat-plan-generator/3.jpg"],
+    live: "https://seat-plan-demo.onrender.com",
+    repo: "https://github.com/abrl7/Seat_Plan_Generating-system",
+  },
+  {
     slug: "lovely-kastha-udhog",
     title: "Lovely Kastha Udhog",
     kicker: "Full-stack business app",
@@ -36,33 +63,6 @@ export const projects = [
     gallery: ["/images/projects/lovely-kastha-udhog/2.jpg"],
     live: "https://lovely-kastha-udhyog.vercel.app",
     repo: "https://github.com/abrl7/Lovely-kastha-udhyog",
-  },
-  {
-    slug: "seat-plan-generator",
-    title: "Seat Plan Generating System",
-    kicker: "Exam seating · Full-stack",
-    categories: ["academic", "fullstack"],
-    featured: true,
-    type: "Solo rebuild of a first-year project",
-    summary:
-      "A web app that seats university students fairly during exams, and emails each of them where to sit.",
-    problem:
-      "Exam seat plans made by hand are slow and error-prone. It's easy to seat students with the same paper side by side, and on exam day everyone has to search a crowded notice board for their seat.",
-    approach: [
-      "Built a bench-by-bench classroom editor that works on a phone, with gaps, broken places and benches of different sizes.",
-      "Wrote a seating engine that makes a fast first plan, then swaps seats while that breaks fewer rules. If a rule can't be kept, the app shows where.",
-      "Added drafts and publishing, last-minute moves and swaps, printable notice board lists, door pages and attendance sheets, and Excel export.",
-      "Queued student emails in PostgreSQL so they survive a crash, with a timer that sends them before the exam and reminds admins if a plan isn't ready.",
-      "Gave each faculty's admins access to only their own students, rooms and exams, and stopped two admins from overwriting each other's changes.",
-    ],
-    outcome:
-      "A working app with a public demo that anyone can try without an account. About 300 backend tests run against a real PostgreSQL database.",
-    stack: ["Python", "FastAPI", "Pydantic", "PostgreSQL", "SQLAlchemy", "Alembic", "React", "Vite", "Docker", "Caddy", "GitHub Actions", "Render", "Neon"],
-    role: "Solo developer: design, backend, frontend, deployment",
-    image: null,
-    gallery: [],
-    live: "https://seat-plan-demo.onrender.com",
-    repo: "https://github.com/abrl7/Seat_Plan_Generating-system",
   },
   {
     slug: "classroom-activity-monitoring",

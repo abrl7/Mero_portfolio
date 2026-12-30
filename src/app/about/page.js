@@ -4,7 +4,7 @@ import Page, { SectionHead } from "@/components/Page";
 import Photo from "@/components/Photo";
 import SkillTabs from "@/components/SkillTabs";
 import { Reveal } from "@/components/motion";
-import { education, focusAreas, profile, softSkills } from "@/content/site";
+import { education, focusAreas, now, profile, softSkills } from "@/content/site";
 
 export const metadata = {
   title: "About",
@@ -41,14 +41,15 @@ export default function About() {
           </h1>
           <div style={{ animationDelay: "180ms" }} className="rise mt-7 space-y-4 text-[1.06rem] text-muted">
             <p>
-              I’m a Computer Engineering graduate from Pokhara University (GPA 3.7). Most of my work is in the MERN stack and
-              Next.js: responsive frontends, Node/Express APIs and MongoDB data models, deployed on Vercel.
+              I’m a Computer Engineering graduate from Pokhara University (GPA 3.7). I started with MERN and Next.js, then
+              learned Python and machine learning because I want to build AI products. I now use FastAPI and PostgreSQL for
+              my backends, so my APIs and my models can share one language.
             </p>
             <p>
               I’ve built an order tracker for a local furniture business and an exam seat-planning system that emails
               students where to sit. I’ve also worked on computer vision with YOLOv8 and DeepSORT.
             </p>
-            <p>I’m looking for a role in software or full-stack development where I can learn fast and ship things people use.</p>
+            <p>I’m looking for a full-stack or Python role where I can build things people use and grow into AI engineering.</p>
           </div>
           <div style={{ animationDelay: "260ms" }} className="rise mt-8 flex flex-wrap gap-3">
             <a href={profile.resume} download className="btn btn-primary">
@@ -75,9 +76,23 @@ export default function About() {
         </div>
       </section>
 
+      {/* Now */}
+      <section className="container-x mt-28">
+        <SectionHead index="02" title="Now" />
+        <div className="grid gap-4 md:grid-cols-3">
+          {now.map((n, i) => (
+            <Reveal key={n.label} delay={i * 0.06} className="card p-6">
+              <p className="eyebrow text-accent">{n.label}</p>
+              <h3 className="mt-5 font-serif text-[1.65rem] leading-tight">{n.title}</h3>
+              <p className="mt-2 text-[0.92rem] text-muted">{n.body}</p>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
       {/* Education */}
       <section className="container-x mt-28">
-        <SectionHead index="02" title="Education" />
+        <SectionHead index="03" title="Education" />
         <ol className="relative ml-2 border-l border-line">
           {education.map((e, i) => (
             <Reveal as="li" key={e.title} delay={i * 0.08} className="relative pb-10 pl-8 last:pb-0 md:pl-12">
@@ -104,7 +119,7 @@ export default function About() {
 
       {/* Skills */}
       <section className="container-x mt-28">
-        <SectionHead index="03" title="Skills" />
+        <SectionHead index="04" title="Skills" />
         <Reveal>
           <SkillTabs />
         </Reveal>

@@ -21,7 +21,7 @@ export const metadata = {
     template: `%s · ${profile.name}`,
   },
   description:
-    "Abiral Shrestha is a Computer Engineering graduate from Pokhara, Nepal, building full-stack web apps with React, Next.js, Node and MongoDB.",
+    "Abiral Shrestha is a Computer Engineering graduate from Pokhara, Nepal, building full-stack web apps with FastAPI, React and PostgreSQL, and working towards AI engineering.",
   openGraph: {
     title: `${profile.name} · ${profile.role}`,
     description: profile.tagline,

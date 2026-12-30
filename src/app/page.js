@@ -41,9 +41,9 @@ export default function Home() {
             </h1>
 
             <p className="rise mt-8 max-w-[560px] text-[1.08rem] text-muted" style={{ animationDelay: "450ms" }}>
-              Computer Engineering graduate from Pokhara University. I design and ship full-stack apps with{" "}
-              <strong className="font-medium text-text">React, Next.js, Node and MongoDB</strong>, and I’ve done some
-              deep learning work too.
+              Computer Engineering graduate from Pokhara University. I build full-stack apps with{" "}
+              <strong className="font-medium text-text">FastAPI, React and PostgreSQL</strong>, and I’m working towards AI
+              engineering. I’ve also built with Next.js and MongoDB, and trained deep learning models.
             </p>
 
             <div className="rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: "550ms" }}>

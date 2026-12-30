@@ -6,7 +6,7 @@ export const siteUrl = "https://www.abiralshrestha.info.np";
 export const profile = {
   name: "Abiral Shrestha",
   short: "abiral",
-  role: "Full-Stack Developer",
+  role: "Full-Stack Developer · Python, React & AI",
   tagline: "Computer Engineering graduate building calm, useful things for the web.",
   location: "Pokhara, Nepal",
   timezone: "Asia/Kathmandu",
@@ -35,8 +35,8 @@ export const nav = [
 
 export const stats = [
   { value: 3.7, decimals: 1, suffix: "", label: "GPA / 4.0", note: "B.E. Computer Engineering, Pokhara University" },
-  { value: 6, suffix: "", label: "Projects built", note: "Full-stack apps, a business site and ML models" },
-  { value: 4, suffix: " yrs", label: "Of engineering", note: "2022 – 2026, from first program to shipped apps" },
+  { value: 6, suffix: "", label: "Projects built", note: "From an exam seat planner to deep learning models" },
+  { value: 4, suffix: " yrs", label: "Studying engineering", note: "2022 – 2026, from my first program to deployed apps" },
 ];
 
 export const education = [
@@ -70,20 +70,27 @@ export const education = [
 ];
 
 export const skills = {
-  Frontend: ["React", "Next.js", "JavaScript", "HTML5", "CSS", "Tailwind CSS", "Responsive design"],
-  Backend: ["Node.js", "Express.js", "REST APIs", "NextAuth", "MERN stack"],
-  Data: ["MongoDB", "Mongoose", "PostgreSQL"],
-  "ML & Data": ["Python", "NumPy", "Pandas", "YOLOv8", "DeepSORT", "CNNs"],
-  Tools: ["Git", "GitHub", "VS Code", "Vercel", "Cloudinary"],
+  "Python & Backend": ["Python", "FastAPI", "Pydantic", "SQLAlchemy", "PostgreSQL", "REST APIs"],
+  "ML & Data": ["TensorFlow", "Keras", "YOLOv8", "DeepSORT", "CNNs", "LSTMs", "NumPy", "Pandas"],
+  Frontend: ["React", "Next.js", "JavaScript", "Tailwind CSS", "HTML5", "CSS", "Responsive design"],
+  MERN: ["MongoDB", "Mongoose", "Express.js", "Node.js", "NextAuth"],
+  Tools: ["Docker", "Git", "GitHub", "GitHub Actions", "Streamlit", "Vercel", "Render", "VS Code", "Cloudinary"],
 };
 
 export const softSkills = ["Problem solving", "Communication", "Time management", "Adaptability", "Quick learning"];
 
 export const focusAreas = [
-  { title: "Full-stack web apps", body: "From database schema to deployed UI: Next.js, Node, Express and MongoDB, shipped on Vercel." },
-  { title: "Clean, responsive UI", body: "Interfaces that stay clear on every screen size, with Tailwind and well-structured React components." },
-  { title: "Applied ML", body: "Computer vision in practice: detection, tracking and activity recognition with YOLOv8, DeepSORT and R2Plus1D." },
-  { title: "Real-world problems", body: "Software for real needs: a local furniture business, university exam planning, everyday tools." },
+  { title: "Full-stack web apps", body: "From database to deployment, with FastAPI and React, or Next.js and Node." },
+  { title: "Clean, responsive UI", body: "Interfaces that are easy to use on a phone or a laptop, built with React and Tailwind." },
+  { title: "Applied ML", body: "Recognising classroom activities from video with YOLOv8 and DeepSORT, and predicting the next word with an LSTM." },
+  { title: "Real-world problems", body: "Software for problems I see around me, like furniture orders tracked by hand and crowded exam notice boards." },
+];
+
+// The "Now" section on the About page. Update it when your focus changes.
+export const now = [
+  { label: "Building", title: "Classroom monitoring, solo", body: "Rebuilding our group project from scratch, by myself." },
+  { label: "Learning", title: "Generative AI", body: "Studying LangChain and RAG. Agentic AI is next." },
+  { label: "Looking for", title: "A developer role", body: "Full-stack, Python or backend, on-site in Nepal or remote." },
 ];
 
 export const faq = [
