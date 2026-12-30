@@ -45,9 +45,8 @@ export default function About() {
               Next.js: responsive frontends, Node/Express APIs and MongoDB data models, deployed on Vercel.
             </p>
             <p>
-              I’ve built software for real users, like an order tracker for a local furniture business and an exam
-              seat-planning system that cut planning time by about 90%. I’ve also worked on computer vision with YOLOv8 and
-              DeepSORT.
+              I’ve built an order tracker for a local furniture business and an exam seat-planning system that emails
+              students where to sit. I’ve also worked on computer vision with YOLOv8 and DeepSORT.
             </p>
             <p>I’m looking for a role in software or full-stack development where I can learn fast and ship things people use.</p>
           </div>

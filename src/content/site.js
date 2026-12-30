@@ -35,7 +35,6 @@ export const nav = [
 
 export const stats = [
   { value: 3.7, decimals: 1, suffix: "", label: "GPA / 4.0", note: "B.E. Computer Engineering, Pokhara University" },
-  { value: 90, prefix: "~", suffix: "%", label: "Faster seat planning", note: "Constraint-based exam seat allocation vs manual" },
   { value: 6, suffix: "", label: "Projects built", note: "Full-stack apps, a business site and ML models" },
   { value: 4, suffix: " yrs", label: "Of engineering", note: "2022 – 2026, from first program to shipped apps" },
 ];
@@ -84,7 +83,7 @@ export const focusAreas = [
   { title: "Full-stack web apps", body: "From database schema to deployed UI: Next.js, Node, Express and MongoDB, shipped on Vercel." },
   { title: "Clean, responsive UI", body: "Interfaces that stay clear on every screen size, with Tailwind and well-structured React components." },
   { title: "Applied ML", body: "Computer vision in practice: detection, tracking and activity recognition with YOLOv8, DeepSORT and R2Plus1D." },
-  { title: "Real-world problems", body: "Software for actual users: a local furniture business, university exam planning, everyday tools." },
+  { title: "Real-world problems", body: "Software for real needs: a local furniture business, university exam planning, everyday tools." },
 ];
 
 export const faq = [

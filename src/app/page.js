@@ -81,9 +81,9 @@ export default function Home() {
 
       {/* ---------- Stats ---------- */}
       <section className="container-x -mt-2">
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {stats.map((s, i) => (
-            <Reveal key={s.label} delay={i * 0.06} className={`card flex min-h-[170px] flex-col justify-between p-6 ${i === 1 ? "border-accent bg-accent text-accent-ink" : ""}`}>
+            <Reveal key={s.label} delay={i * 0.06} className={`card flex min-h-[170px] flex-col justify-between p-6 last:max-sm:col-span-2 ${i === 1 ? "border-accent bg-accent text-accent-ink" : ""}`}>
               <span className="font-serif text-[clamp(2.6rem,5vw,3.6rem)] leading-none">
                 <CountUp value={s.value} decimals={s.decimals} prefix={s.prefix} suffix={s.suffix} />
               </span>
